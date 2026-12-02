@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 import { rename, rm, writeFile } from "node:fs/promises";
 import type { IncomingMessage } from "node:http";
+import { fileURLToPath } from "node:url";
 import type { Plugin } from "vite";
 import packageJson from "./package.json";
 
@@ -150,13 +151,14 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "es6-promise-pool": new URL("./src/promisePool.ts", import.meta.url).pathname
+      "es6-promise-pool": fileURLToPath(new URL("./src/promisePool.ts", import.meta.url))
     }
   },
   optimizeDeps: {
     include: useExcalidrawFallback ? ["@excalidraw/excalidraw"] : []
   },
   test: {
-    environment: "jsdom"
+    environment: "jsdom",
+    setupFiles: ["./src/testSetup.ts"]
   }
 });
